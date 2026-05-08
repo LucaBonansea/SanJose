@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San José de Mayo — Culture & Traditions</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #4dd9e0;
+    --ocean: #1a7ecf;
+    --sun: #f7c948;
+    --grass: #3ecf8e;
+    --coral: #f7714d;
+    --purple: #9b59b6;
+    --dark: #0e1a2b;
+    --card: #ffffff;
+    --text: #1a2a3a;
+    --muted: #5a6a7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f9ff;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Fraunces', serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(14,26,43,0.92);
+    backdrop-filter: blur(12px);
+    padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .nav-logo { color: var(--sun); font-family: 'Fraunces', serif; font-size: 1.1rem; white-space: nowrap; }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    color: #cde; text-decoration: none; font-size: 0.78rem;
+    padding: 5px 10px; border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { background: var(--sky); color: var(--dark); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0e1a2b 0%, #1a4070 40%, #1a7ecf 70%, #4dd9e0 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 100px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bubbles span {
+    position: absolute; border-radius: 50%; opacity: 0.12;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-bubbles span:nth-child(1) { width:300px;height:300px;background:var(--sky);top:-60px;left:-80px;animation-delay:0s; }
+  .hero-bubbles span:nth-child(2) { width:200px;height:200px;background:var(--sun);bottom:40px;right:-40px;animation-delay:2s; }
+  .hero-bubbles span:nth-child(3) { width:150px;height:150px;background:var(--grass);bottom:100px;left:10%;animation-delay:4s; }
+  .hero-bubbles span:nth-child(4) { width:100px;height:100px;background:var(--coral);top:120px;right:15%;animation-delay:1s; }
+  @keyframes float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-20px) scale(1.05)} }
+
+  .flag-strip {
+    display: flex; gap: 8px; margin-bottom: 28px;
+    justify-content: center; flex-wrap: wrap;
+  }
+  .flag-strip span {
+    font-size: 2.2rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .flag-strip span:nth-child(2){animation-delay:.15s}
+  .flag-strip span:nth-child(3){animation-delay:.3s}
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  #hero h1 {
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    color: #fff; line-height: 1.1;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  #hero h1 span { color: var(--sun); }
+  .hero-sub {
+    color: #b8d8f0; font-size: clamp(1rem, 2.5vw, 1.3rem);
+    margin: 18px 0 36px; max-width: 580px;
+  }
+  .hero-btn {
+    background: linear-gradient(90deg, var(--sun), var(--coral));
+    color: var(--dark); border: none; border-radius: 50px;
+    padding: 16px 40px; font-size: 1.05rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    box-shadow: 0 8px 32px rgba(247,201,72,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(247,201,72,0.6); }
+
+  .scroll-hint {
+    margin-top: 48px; color: rgba(255,255,255,0.5);
+    font-size: 0.85rem; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+  /* SECTIONS */
+  section { padding: 80px 24px; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--ocean), var(--sky));
+    color: #fff; font-size: 0.75rem; font-weight: 600;
+    padding: 5px 16px; border-radius: 20px; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--dark); margin-bottom: 12px; line-height: 1.15;
+  }
+
+  .section-intro {
+    color: var(--muted); font-size: 1.05rem; max-width: 620px;
+    margin-bottom: 44px; line-height: 1.7;
+  }
+
+  /* HISTORY */
+  #history { background: #fff; }
+
+  .history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px; margin-bottom: 44px;
+  }
+
+  .stat-card {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a3a60 100%);
+    border-radius: 20px; padding: 28px 24px;
+    color: #fff; text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .stat-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(14,26,43,0.2); }
+  .stat-card .icon { font-size: 2.4rem; margin-bottom: 12px; display: block; }
+  .stat-card .num { font-family:'Fraunces',serif; font-size: 2.2rem; color: var(--sun); }
+  .stat-card .label { font-size: 0.85rem; color: #9bb; margin-top: 4px; }
+  .stat-card p { font-size: 0.95rem; color: #cde; margin-top: 8px; }
+
+  .info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .info-card {
+    background: #f0f7ff; border-radius: 18px; padding: 26px 22px;
+    border-left: 5px solid var(--ocean);
+    transition: transform 0.2s;
+  }
+  .info-card:hover { transform: translateX(4px); }
+  .info-card .q { font-size: 0.82rem; font-weight: 600; color: var(--ocean); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .info-card .a { font-size: 1rem; color: var(--text); line-height: 1.6; }
+  .info-card .emoji { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+
+  /* FOOD */
+  #food { background: linear-gradient(180deg, #fff8ee 0%, #fff 100%); }
+
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .food-card {
+    background: #fff; border-radius: 22px;
+    padding: 30px 26px;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .food-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+  .food-card .food-icon { font-size: 3rem; margin-bottom: 14px; display: block; }
+  .food-card h3 { font-size: 1.35rem; color: var(--dark); margin-bottom: 10px; }
+  .food-card p { color: var(--muted); font-size: 0.97rem; line-height: 1.7; }
+  .food-card.false-card { border: 2.5px solid var(--coral); }
+  .food-card.true-card { border: 2.5px solid var(--grass); }
+
+  .badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .badge-true { background: #d4f7e9; color: #1a7a4a; }
+  .badge-false { background: #fde8e2; color: #c0392b; }
+  .badge-fact { background: #e0f0ff; color: var(--ocean); }
+
+  /* MUSIC */
+  #music { background: linear-gradient(135deg, #0e1a2b, #1a3050); }
+  #music .section-title { color: #fff; }
+  #music .section-intro { color: #8ab; }
+
+  .artists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .artist-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 28px 22px;
+    text-align: center; color: #fff;
+    transition: background 0.25s, transform 0.25s;
+    backdrop-filter: blur(6px);
+  }
+  .artist-card:hover { background: rgba(255,255,255,0.13); transform: translateY(-5px); }
+  .artist-card .artist-icon { font-size: 2.8rem; margin-bottom: 12px; display: block; }
+  .artist-card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--sun); }
+  .artist-card p { font-size: 0.9rem; color: #9bb; line-height: 1.6; }
+  .artist-card .badge { margin-top: 12px; }
+  .badge-false-dark { background: rgba(247,113,77,0.25); color: #f7a090; }
+  .badge-true-dark { background: rgba(62,207,142,0.2); color: #7debb5; }
+
+  /* CARNIVAL */
+  #carnival { background: linear-gradient(180deg, #fff0f8 0%, #fff 100%); }
+
+  .carnival-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .carnival-card {
+    background: #fff; border-radius: 20px; padding: 26px 22px;
+    box-shadow: 0 4px 20px rgba(155,89,182,0.1);
+    border-top: 4px solid var(--purple);
+    transition: transform 0.2s;
+  }
+  .carnival-card:hover { transform: translateY(-4px); }
+  .carnival-card .icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .carnival-card h3 { font-size: 1.1rem; color: var(--purple); margin-bottom: 8px; }
+  .carnival-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
+
+  /* QUIZ */
+  #quiz { background: linear-gradient(135deg, #e8f4ff, #f0fff8); }
+
+  .quiz-container { display: flex; flex-direction: column; gap: 28px; }
+
+  .quiz-card {
+    background: #fff; border-radius: 22px; padding: 30px 26px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  }
+  .quiz-card .q-num {
+    font-size: 0.78rem; font-weight: 700; color: var(--ocean);
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .quiz-card h3 { font-size: 1.15rem; color: var(--dark); margin-bottom: 20px; line-height: 1.4; }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-options button {
+    background: #f0f5ff; border: 2px solid #d0dff0;
+    border-radius: 12px; padding: 13px 18px;
+    text-align: left; font-size: 0.97rem; color: var(--text);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .quiz-options button:hover { background: #e0f0ff; border-color: var(--ocean); }
+  .quiz-options button.correct { background: #d4f7e9; border-color: var(--grass); color: #1a7a4a; }
+  .quiz-options button.wrong { background: #fde8e2; border-color: var(--coral); color: #c0392b; }
+
+  .tf-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .tf-btn {
+    padding: 14px 32px; border-radius: 50px; border: 2.5px solid;
+    font-size: 1rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .tf-btn-true { border-color: var(--grass); color: var(--grass); background: transparent; }
+  .tf-btn-false { border-color: var(--coral); color: var(--coral); background: transparent; }
+  .tf-btn.correct { background: var(--grass); color: #fff; border-color: var(--grass); }
+  .tf-btn.wrong { background: var(--coral); color: #fff; border-color: var(--coral); }
+
+  .quiz-feedback {
+    margin-top: 14px; font-size: 0.93rem; font-weight: 500;
+    padding: 10px 16px; border-radius: 10px; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #d4f7e9; color: #1a7a4a; }
+  .quiz-feedback.no { background: #fde8e2; color: #c0392b; }
+
+  /* SCORE */
+  .score-box {
+    background: linear-gradient(135deg, var(--ocean), var(--sky));
+    color: #fff; border-radius: 20px; padding: 28px 24px; text-align: center;
+    font-size: 1.1rem; display: none;
+  }
+  .score-box .big { font-family:'Fraunces',serif; font-size: 3rem; color: var(--sun); }
+
+  /* MINIGAME */
+  #minigame { background: linear-gradient(135deg, #0e1a2b 0%, #1a3050 100%); text-align: center; }
+  #minigame .section-title { color: #fff; }
+  #minigame .section-intro { color: #8ab; margin: 0 auto 36px; }
+
+  .game-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 28px; padding: 44px 36px; display: inline-block;
+    max-width: 540px; width: 100%;
+    backdrop-filter: blur(8px);
+  }
+  .game-card .game-icon { font-size: 4rem; margin-bottom: 18px; display: block; }
+  .game-card h3 { color: var(--sun); font-size: 1.5rem; margin-bottom: 12px; }
+  .game-card p { color: #9bb; font-size: 0.97rem; margin-bottom: 28px; line-height: 1.7; }
+  .game-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--sun), var(--coral));
+    color: var(--dark); text-decoration: none;
+    padding: 16px 44px; border-radius: 50px;
+    font-weight: 700; font-size: 1.05rem;
+    box-shadow: 0 8px 32px rgba(247,201,72,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .game-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 44px rgba(247,201,72,0.55); }
+
+  /* THANKS */
+  #thanks {
+    background: linear-gradient(135deg, #0e1a2b, #1a3050, #1a7ecf);
+    text-align: center; padding: 100px 24px;
+  }
+  #thanks h2 { color: #fff; font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 16px; }
+  #thanks p { color: #8ab; font-size: 1.1rem; max-width: 520px; margin: 0 auto 14px; }
+  .author-tag {
+    display: inline-block; margin-top: 36px;
+    background: rgba(247,201,72,0.15); border: 1px solid var(--sun);
+    color: var(--sun); padding: 10px 24px; border-radius: 50px;
+    font-size: 0.95rem;
+  }
+  .big-flag { font-size: 3.5rem; margin-bottom: 28px; display: block; }
+
+  /* ANIMATIONS */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav { padding: 10px 16px; }
+    .nav-links { display: none; }
+    .history-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">🇺🇾 San José de Mayo</span>
+  <div class="nav-links">
+    <a href="#history">History</a>
+    <a href="#food">Food</a>
+    <a href="#music">Music</a>
+    <a href="#carnival">Carnival</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#minigame">Mini Game</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bubbles">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="flag-strip">
+    <span>🇺🇾</span><span>🎶</span><span>🥗</span><span>🎭</span><span>☕</span>
+  </div>
+  <h1>Welcome to<br><span>San José de Mayo</span></h1>
+  <p class="hero-sub">A vibrant city full of culture, traditions, delicious food, amazing music, and colorful festivals in the heart of Uruguay 🌿</p>
+  <a href="#history" class="hero-btn">🌟 Start Exploring</a>
+  <p class="scroll-hint">↓ Scroll to discover more ↓</p>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="section-inner">
+    <span class="section-label">📍 History & Location</span>
+    <h2 class="section-title reveal">The City and Its Roots</h2>
+    <p class="section-intro reveal">San José de Mayo has a rich history and plays an important role in Uruguay. Let's take a look at some key facts about this amazing city!</p>
+
+    <div class="history-grid reveal">
+      <div class="stat-card">
+        <span class="icon">📅</span>
+        <div class="num">1783</div>
+        <div class="label">Year Founded</div>
+        <p>San José de Mayo was founded in 1783, making it one of Uruguay's oldest cities.</p>
+      </div>
+      <div class="stat-card">
+        <span class="icon">🏛️</span>
+        <div class="num">San José</div>
+        <div class="label">Capital of...</div>
+        <p>It is the capital of the San José Department — an important region of Uruguay.</p>
+      </div>
+      <div class="stat-card">
+        <span class="icon">🌍</span>
+        <div class="num">South America</div>
+        <div class="label">Continent</div>
+        <p>Uruguay is located in South America, on the Atlantic coast between Argentina and Brazil.</p>
+      </div>
+    </div>
+
+    <div class="info-cards reveal">
+      <div class="info-card">
+        <span class="emoji">🎭</span>
+        <div class="q">Famous Theater</div>
+        <div class="a">The <strong>Teatro Macció</strong> is one of the most beautiful and famous theaters in all of Uruguay, located right in San José de Mayo. It's a true cultural landmark! 🌟</div>
+      </div>
+      <div class="info-card">
+        <span class="emoji">🏆</span>
+        <div class="q">What is the city known for?</div>
+        <div class="a">San José de Mayo is known for its rich history, vibrant culture, traditional festivals, and being an important political and cultural hub of Uruguay.</div>
+      </div>
+      <div class="info-card">
+        <span class="emoji">🌿</span>
+        <div class="q">What can visitors find?</div>
+        <div class="a">Visitors can find beautiful plazas, historic buildings, the famous Teatro Macció, cultural events, local markets, and warm, welcoming people!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food">
+  <div class="section-inner">
+    <span class="section-label">🍽️ Food & Traditions</span>
+    <h2 class="section-title reveal">Flavors of Uruguay</h2>
+    <p class="section-intro reveal">Uruguayan food and traditions are a big part of everyday life. From sharing mate with friends to enjoying a delicious chivito — let's dig in! 🍴</p>
+
+    <div class="food-grid">
+      <div class="food-card true-card reveal">
+        <span class="badge badge-true">✅ True</span>
+        <span class="food-icon">☕</span>
+        <h3>Mate — The Social Drink</h3>
+        <p>Mate is a traditional herbal drink that Uruguayans absolutely love! It's traditionally shared with friends and family in a circle, passing the cup around as a sign of friendship and trust. If someone offers you mate, it's a big deal — it means they like you! 🤝</p>
+      </div>
+
+      <div class="food-card false-card reveal">
+        <span class="badge badge-false">❌ False — Let's Fix That!</span>
+        <span class="food-icon">🥙</span>
+        <h3>The Chivito — Not Fish!</h3>
+        <p><strong>False:</strong> The chivito is <em>NOT</em> made with fish. This is a common mistake!</p>
+        <br>
+        <p><strong>✅ The truth:</strong> The chivito is Uruguay's most famous sandwich, made with <strong>beef steak</strong> (thin cuts of beef), topped with ham, mozzarella cheese, lettuce, tomato, bacon, fried egg, and mayo. It's absolutely delicious and a must-try! 🥩🧀</p>
+      </div>
+
+      <div class="food-card reveal" style="border: 2.5px solid var(--sun);">
+        <span class="badge badge-fact">🌟 Fun Fact</span>
+        <span class="food-icon">🔥</span>
+        <h3>The Asado — Grill Culture</h3>
+        <p>Another beloved tradition in Uruguay is the <strong>asado</strong> — a big barbecue where families and friends gather to grill meat together. It's more than just food; it's a social event that can last the whole afternoon! 🍖</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="section-inner">
+    <span class="section-label">🎵 Music & Artists</span>
+    <h2 class="section-title reveal">The Sound of Uruguay</h2>
+    <p class="section-intro reveal">Uruguay has produced some incredible musicians. From candombe rhythms to rock music — let's meet the stars! 🎤🎸🥁</p>
+
+    <div class="artists-grid">
+      <div class="artist-card reveal">
+        <span class="badge badge-true-dark">✅ True</span>
+        <span class="artist-icon">🎸</span>
+        <h3>Jaime Roos</h3>
+        <p>Jaime Roos is one of Uruguay's most iconic musicians. He is famous for mixing <strong>candombe</strong> (a traditional Afro-Uruguayan rhythm) with <strong>rock music</strong>, creating a totally unique Uruguayan sound!</p>
+      </div>
+
+      <div class="artist-card reveal">
+        <span class="badge badge-false-dark">❌ False — Fix It!</span>
+        <span class="artist-icon">🎵</span>
+        <h3>No Te Va Gustar</h3>
+        <p><strong>False:</strong> No Te Va Gustar is NOT a classical music orchestra!</p>
+        <br>
+        <p><strong>✅ Truth:</strong> They are one of Uruguay's most popular <strong>rock bands</strong>! They blend rock with Latin rhythms and have a massive following across South America. 🤘</p>
+      </div>
+
+      <div class="artist-card reveal">
+        <span class="badge badge-true-dark">✅ True</span>
+        <span class="artist-icon">🥁</span>
+        <h3>Rubén Rada</h3>
+        <p>Rubén Rada is a living legend! He is widely known for his incredible work with <strong>candombe music</strong> — the heart and soul of Uruguayan Afro-cultural heritage. His music makes you want to dance! 💃</p>
+      </div>
+
+      <div class="artist-card reveal">
+        <span class="badge badge-true-dark">✅ True</span>
+        <span class="artist-icon">🎤</span>
+        <h3>Lucas Sugo</h3>
+        <p>Lucas Sugo is a very famous Uruguayan singer known for his romantic and tropical music. He has fans all over Latin America and his concerts always sell out quickly! 🌟</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARNIVAL -->
+<section id="carnival">
+  <div class="section-inner">
+    <span class="section-label">🎭 Carnival & Festivals</span>
+    <h2 class="section-title reveal">Celebrate Like a Uruguayan!</h2>
+    <p class="section-intro reveal">Uruguay has some of the most vibrant festivals in South America. The carnival season is magical, colorful, and full of energy! 🎉🥁🎶</p>
+
+    <div class="carnival-grid">
+      <div class="carnival-card reveal">
+        <span class="icon">☕</span>
+        <h3>Fiesta del Mate</h3>
+        <p>The Fiesta del Mate is a festival that <strong>celebrates Uruguay's most iconic drink — mate!</strong> People come together to enjoy mate, music, local food, crafts, and cultural performances. It's a great way to experience Uruguayan identity!</p>
+      </div>
+
+      <div class="carnival-card reveal">
+        <span class="icon">🎉</span>
+        <h3>Uruguayan Carnival</h3>
+        <p>During the Uruguayan carnival, people can enjoy <strong>music, dancing, colorful parades, theatrical performances, and street celebrations</strong>. It's one of the longest carnivals in the world — lasting up to 40 days!</p>
+      </div>
+
+      <div class="carnival-card reveal">
+        <span class="icon">🥁</span>
+        <h3>Candombe — The Rhythm of Carnival</h3>
+        <p><strong>Candombe</strong> is the musical style most common during carnival celebrations. It's an Afro-Uruguayan rhythm with deep African roots and is recognized by UNESCO as part of humanity's cultural heritage!</p>
+      </div>
+
+      <div class="carnival-card reveal">
+        <span class="icon">🥁</span>
+        <h3>Tamboriles</h3>
+        <p><strong>Tamboriles</strong> are traditional drums used in carnival parades. You can hear their powerful sound echoing through the streets during celebrations. Groups of musicians called "llamadas" play them together in amazing synchronized performances! 🎶</p>
+      </div>
+
+      <div class="carnival-card reveal">
+        <span class="icon">🎭</span>
+        <h3>Murga — Theatrical Music</h3>
+        <p><strong>Murga</strong> is a unique Uruguayan art form performed during carnival. It combines <strong>singing, theater, comedy, and social commentary</strong>. Groups dress in colorful costumes and perform on stage, often making fun of politicians and current events in a funny way!</p>
+      </div>
+
+      <div class="carnival-card reveal">
+        <span class="icon">✨</span>
+        <h3>Carnival Parades</h3>
+        <p>Carnival parades in Uruguay use <strong>bright costumes, tamboriles, floats, and colorful decorations</strong>. Dancers move to the beat of candombe while spectators cheer from the sides. It's an incredible experience you'll never forget! 🌈</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-inner">
+    <span class="section-label">🧠 Interactive Quiz</span>
+    <h2 class="section-title reveal">Test Your Knowledge!</h2>
+    <p class="section-intro reveal">How much did you learn? Try these questions and find out! Click your answers and get instant feedback. 🎯</p>
+
+    <div class="quiz-container" id="quizContainer">
+
+      <!-- Q1: True/False -->
+      <div class="quiz-card reveal" data-answered="false">
+        <div class="q-num">Question 1 — True or False</div>
+        <h3>🧉 Mate is traditionally shared with friends and family in Uruguay.</h3>
+        <div class="tf-btns">
+          <button class="tf-btn tf-btn-true" onclick="answerTF(this, true, true, 'q1')">✅ True</button>
+          <button class="tf-btn tf-btn-false" onclick="answerTF(this, false, true, 'q1')">❌ False</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q1"></div>
+      </div>
+
+      <!-- Q2: True/False -->
+      <div class="quiz-card reveal" data-answered="false">
+        <div class="q-num">Question 2 — True or False</div>
+        <h3>🥙 The chivito is usually made with fish.</h3>
+        <div class="tf-btns">
+          <button class="tf-btn tf-btn-true" onclick="answerTF(this, true, false, 'q2')">✅ True</button>
+          <button class="tf-btn tf-btn-false" onclick="answerTF(this, false, false, 'q2')">❌ False</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q2"></div>
+      </div>
+
+      <!-- Q3: Multiple Choice -->
+      <div class="quiz-card reveal" data-answered="false">
+        <div class="q-num">Question 3 — Multiple Choice</div>
+        <h3>🏛️ What is San José de Mayo the capital of?</h3>
+        <div class="quiz-options">
+          <button onclick="answerMC(this, false, 'q3', 'The San José Department is the correct answer!')">A) The Montevideo Department</button>
+          <button onclick="answerMC(this, true, 'q3', 'Correct! San José de Mayo is the capital of the San José Department! 🏆')">B) The San José Department</button>
+          <button onclick="answerMC(this, false, 'q3', 'The San José Department is the correct answer!')">C) The Maldonado Department</button>
+          <button onclick="answerMC(this, false, 'q3', 'The San José Department is the correct answer!')">D) The Canelones Department</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q3"></div>
+      </div>
+
+      <!-- Q4: Multiple Choice -->
+      <div class="quiz-card reveal" data-answered="false">
+        <div class="q-num">Question 4 — Multiple Choice</div>
+        <h3>🎸 Jaime Roos is famous for mixing what two genres?</h3>
+        <div class="quiz-options">
+          <button onclick="answerMC(this, false, 'q4', 'He mixed Candombe and Rock!')">A) Reggaeton and Classical</button>
+          <button onclick="answerMC(this, false, 'q4', 'He mixed Candombe and Rock!')">B) Jazz and Tango</button>
+          <button onclick="answerMC(this, true, 'q4', '🎶 Yes! Jaime Roos brilliantly mixed Candombe and Rock music!')">C) Candombe and Rock</button>
+          <button onclick="answerMC(this, false, 'q4', 'He mixed Candombe and Rock!')">D) Pop and Folklore</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q4"></div>
+      </div>
+
+      <!-- Q5: True/False -->
+      <div class="quiz-card reveal" data-answered="false">
+        <div class="q-num">Question 5 — True or False</div>
+        <h3>🎭 No Te Va Gustar is a classical music orchestra.</h3>
+        <div class="tf-btns">
+          <button class="tf-btn tf-btn-true" onclick="answerTF(this, true, false, 'q5')">✅ True</button>
+          <button class="tf-btn tf-btn-false" onclick="answerTF(this, false, false, 'q5')">❌ False</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q5"></div>
+      </div>
+
+      <!-- Q6: Multiple Choice -->
+      <div class="quiz-card reveal" data-answered="false">
+        <div class="q-num">Question 6 — Multiple Choice</div>
+        <h3>🥁 What are tamboriles?</h3>
+        <div class="quiz-options">
+          <button onclick="answerMC(this, false, 'q6', 'Tamboriles are traditional drums!')">A) Traditional Uruguayan hats</button>
+          <button onclick="answerMC(this, false, 'q6', 'Tamboriles are traditional drums!')">B) A type of Uruguayan food</button>
+          <button onclick="answerMC(this, true, 'q6', '🥁 Correct! Tamboriles are traditional drums used in carnival parades!')">C) Traditional drums used in carnival parades</button>
+          <button onclick="answerMC(this, false, 'q6', 'Tamboriles are traditional drums!')">D) Colorful carnival masks</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q6"></div>
+      </div>
+
+      <!-- Q7: Multiple Choice -->
+      <div class="quiz-card reveal" data-answered="false">
+        <div class="q-num">Question 7 — Multiple Choice</div>
+        <h3>🎭 What is Murga?</h3>
+        <div class="quiz-options">
+          <button onclick="answerMC(this, false, 'q7', 'Murga is a theatrical and musical art form!')">A) A type of Uruguayan soup</button>
+          <button onclick="answerMC(this, true, 'q7', '🎭 Yes! Murga is a unique art form combining singing, theater, comedy, and social commentary!')">B) A theatrical and musical art form performed during carnival</button>
+          <button onclick="answerMC(this, false, 'q7', 'Murga is a theatrical and musical art form!')">C) A dance style from Argentina</button>
+          <button onclick="answerMC(this, false, 'q7', 'Murga is a theatrical and musical art form!')">D) A type of drum</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q7"></div>
+      </div>
+
+      <!-- Q8: Multiple Choice -->
+      <div class="quiz-card reveal" data-answered="false">
+        <div class="q-num">Question 8 — Multiple Choice</div>
+        <h3>📅 In what year was San José de Mayo founded?</h3>
+        <div class="quiz-options">
+          <button onclick="answerMC(this, false, 'q8', 'San José de Mayo was founded in 1783!')">A) 1810</button>
+          <button onclick="answerMC(this, false, 'q8', 'San José de Mayo was founded in 1783!')">B) 1825</button>
+          <button onclick="answerMC(this, true, 'q8', '📅 Correct! San José de Mayo was founded in 1783, one of Uruguay\'s oldest cities!')">C) 1783</button>
+          <button onclick="answerMC(this, false, 'q8', 'San José de Mayo was founded in 1783!')">D) 1750</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q8"></div>
+      </div>
+
+    </div>
+
+    <br><br>
+    <div style="text-align:center;">
+      <button onclick="showScore()" style="
+        background: linear-gradient(90deg, var(--ocean), var(--sky));
+        color: #fff; border: none; border-radius: 50px;
+        padding: 16px 44px; font-size: 1.05rem; font-weight: 600;
+        cursor: pointer; font-family: 'DM Sans', sans-serif;
+        box-shadow: 0 8px 28px rgba(26,126,207,0.35);
+        transition: transform 0.2s;">
+        🏆 See My Score!
+      </button>
+    </div>
+    <div class="score-box reveal" id="scoreBox" style="margin-top:24px;">
+      <div class="big" id="scoreNum">0/8</div>
+      <div id="scoreMsg" style="font-size:1.1rem; margin-top:8px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI GAME -->
+<section id="minigame">
+  <div class="section-inner" style="display:flex;flex-direction:column;align-items:center;">
+    <span class="section-label">🎮 Mini Game</span>
+    <h2 class="section-title reveal">Play the Mini Game!</h2>
+    <p class="section-intro reveal">Test your knowledge about San José de Mayo's culture, music, food, and traditions in this interactive activity!</p>
+
+    <div class="game-card reveal">
+      <span class="game-icon">🎮</span>
+      <h3>San José de Mayo Challenge</h3>
+      <p>Think you know everything about San José de Mayo? Click the button below to play an interactive mini game and put your knowledge to the test! 🌟🎯</p>
+      <a href="https://view.genially.com/69fd1cab95dc452916dde8c3" target="_blank" class="game-btn">🕹️ Play Now!</a>
+    </div>
+  </div>
+</section>
+
+<!-- THANKS -->
+<section id="thanks">
+  <div class="section-inner">
+    <span class="big-flag">🇺🇾</span>
+    <h2>Thank You! 🎉</h2>
+    <p>Thank you for learning about the culture and traditions of <strong style="color:var(--sun)">San José de Mayo, Uruguay!</strong></p>
+    <p style="margin-top:10px; color: #6ab;">We hope you enjoyed discovering the history, food, music, and vibrant carnival traditions of this wonderful Uruguayan city. ¡Hasta luego! 👋</p>
+    <div class="author-tag">🏫 3rd OGF High School — Luca Bonansea</div>
+  </div>
+</section>
+
+<script>
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  // QUIZ LOGIC
+  let scores = {};
+  const totalQ = 8;
+
+  function answerTF(btn, selected, correct, qid) {
+    if (scores.hasOwnProperty(qid)) return;
+    const card = btn.closest('.quiz-card');
+    const btns = card.querySelectorAll('.tf-btn');
+    const fb = document.getElementById('fb-' + qid);
+
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = selected === correct;
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) {
+      btns.forEach(b => {
+        const val = b.classList.contains('tf-btn-true');
+        if (val === correct) b.classList.add('correct');
+      });
+    }
+
+    scores[qid] = isCorrect ? 1 : 0;
+    fb.classList.add('show', isCorrect ? 'ok' : 'no');
+    fb.textContent = isCorrect
+      ? '✅ Correct! Great job!'
+      : correct
+        ? '❌ Oops! The answer is True. ' + (qid === 'q1' ? 'Mate IS shared with friends and family!' : '')
+        : '❌ Oops! The answer is False. ' + (qid === 'q2' ? 'The chivito is made with beef, not fish!' : qid === 'q5' ? 'No Te Va Gustar is a rock band, not an orchestra!' : '');
+  }
+
+  function answerMC(btn, isCorrect, qid, msg) {
+    if (scores.hasOwnProperty(qid)) return;
+    const card = btn.closest('.quiz-card');
+    const btns = card.querySelectorAll('button');
+    const fb = document.getElementById('fb-' + qid);
+
+    btns.forEach(b => b.disabled = true);
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) {
+      btns.forEach(b => {
+        if (b.classList.contains('correct')) return;
+        const txt = b.getAttribute('onclick');
+        if (txt && txt.includes('true')) b.classList.add('correct');
+      });
+    }
+
+    scores[qid] = isCorrect ? 1 : 0;
+    fb.classList.add('show', isCorrect ? 'ok' : 'no');
+    fb.textContent = msg;
+  }
+
+  function showScore() {
+    const box = document.getElementById('scoreBox');
+    const num = document.getElementById('scoreNum');
+    const msg = document.getElementById('scoreMsg');
+    const total = Object.values(scores).reduce((a, b) => a + b, 0);
+    const answered = Object.keys(scores).length;
+
+    box.style.display = 'block';
+    box.classList.add('visible');
+    num.textContent = total + '/' + answered;
+
+    if (total === answered && answered === totalQ) {
+      msg.textContent = '🏆 Perfect score! You\'re a San José de Mayo expert!';
+    } else if (total >= 6) {
+      msg.textContent = '🌟 Great job! You learned a lot about San José de Mayo!';
+    } else if (total >= 4) {
+      msg.textContent = '👍 Not bad! Review the sections and try again!';
+    } else {
+      msg.textContent = '📚 Keep studying! Go back and read through the sections again!';
+    }
+  }
+</script>
+</body>
+</html>
